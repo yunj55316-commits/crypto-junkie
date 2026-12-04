@@ -4,11 +4,26 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/rpc", "destination": "https://bsc-rpc.publicnode.com" },
-    { "source": "/rpc/", "destination": "https://bsc-rpc.publicnode.com" },
-    { "source": "/((?!assets/|favicon|api/).*)", "destination": "/index.html" }
+    {
+      "source": "/api/logo/:address.png",
+      "destination": "/api/logo/:address"
+    },
+    {
+      "source": "/rpc",
+      "destination": "https://bsc-rpc.publicnode.com"
+    },
+    {
+      "source": "/rpc/",
+      "destination": "https://bsc-rpc.publicnode.com"
+    },
+    {
+      "source": "/((?!assets/|favicon|api/).*)",
+      "destination": "/index.html"
+    }
   ],
   "functions": {
-    "api/**/*.js": { "maxDuration": 30 }
+    "api/**/*.js": {
+      "maxDuration": 30
+    }
   }
 }

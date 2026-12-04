@@ -79,6 +79,17 @@ const explorer = chainId === 97 ? 'https://testnet.bscscan.com' : 'https://bscsc
 
 const client = createPublicClient({ chain, transport: http(RPC_URL) });
 
+
+// Logo URLs are published on this domain so consumers fetch one stable, CORS-friendly image
+// instead of depending on an IPFS gateway they may block.
+function siteOrigin(req) {
+  const configured = (process.env.PUBLIC_SITE_URL || '').trim().replace(/[/]+$/, '');
+  if (configured) return configured;
+  const host = (req.headers && (req.headers['x-forwarded-host'] || req.headers.host)) || '';
+  const proto = (req.headers && req.headers['x-forwarded-proto']) || 'https';
+  return host ? proto + '://' + host : '';
+}
+
 const json = (res, status, body) => {
   res.statusCode = status;
   res.setHeader('content-type', 'application/json; charset=utf-8');
@@ -109,7 +120,9 @@ export default async function handler(req, res) {
 
     const [deployer, logo, description, socials] = info;
     const curated = curatedLogo(address);
-    const displayLogo = resolveLogo(curated || logo);
+    const ipfsLogo = resolveLogo(curated || logo);
+    const origin = siteOrigin(req);
+    const displayLogo = ipfsLogo && origin ? origin + '/api/logo/' + address + '.png' : ipfsLogo;
     const links = Object.fromEntries(
       Object.entries(socials || {}).filter(([key, value]) => SOCIALS.some((s) => s.name === key) && value),
     );
@@ -125,6 +138,7 @@ export default async function handler(req, res) {
       logo: displayLogo,
       image: displayLogo,
       logoSource: curated ? 'curated' : 'onchain',
+      logoIPFS: ipfsLogo,
       logoOnChain: logo || '',
       description: description || '',
       links,

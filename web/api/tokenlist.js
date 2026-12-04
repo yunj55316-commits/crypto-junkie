@@ -63,6 +63,17 @@ const RPC_URLS = [...new Set([process.env.BSC_RPC_URL, 'https://bsc-rpc.publicno
 const clients = RPC_URLS.map((url) => createPublicClient({ chain, transport: http(url) }));
 let active = null;
 
+
+// Logo URLs are published on this domain so consumers fetch one stable, CORS-friendly image
+// instead of depending on an IPFS gateway they may block.
+function siteOrigin(req) {
+  const configured = (process.env.PUBLIC_SITE_URL || '').trim().replace(/[/]+$/, '');
+  if (configured) return configured;
+  const host = (req.headers && (req.headers['x-forwarded-host'] || req.headers.host)) || '';
+  const proto = (req.headers && req.headers['x-forwarded-proto']) || 'https';
+  return host ? proto + '://' + host : '';
+}
+
 const json = (res, status, body) => {
   res.statusCode = status;
   res.setHeader('content-type', 'application/json; charset=utf-8');
@@ -151,6 +162,14 @@ export default async function handler(req, res) {
     const tokens = [];
     for (let i = 0; i < addresses.length; i += 10) {
       tokens.push(...(await describeBatch(addresses.slice(i, i + 10))));
+    }
+
+    // Point every logo at this domain; the list stays valid even if a gateway misbehaves.
+    const origin = siteOrigin(req);
+    if (origin) {
+      for (const token of tokens) {
+        if (token.logoURI) token.logoURI = origin + '/api/logo/' + token.address + '.png';
+      }
     }
 
     return json(res, 200, {
