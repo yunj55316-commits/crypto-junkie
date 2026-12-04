@@ -10,6 +10,7 @@
 import { createPublicClient, http, isAddress } from 'viem';
 import { bsc, bscTestnet } from 'viem/chains';
 import deployment from '../../src/generated/deployment.js';
+import { curatedLogo } from '../../src/lib/curatedLogos.js';
 
 const RPC_URL = process.env.BSC_RPC_URL || 'https://bsc-rpc.publicnode.com';
 
@@ -44,21 +45,6 @@ const tokenAbi = [
 // gateway.pinata.cloud. When a different gateway is configured, serve the same CID through it
 // instead of repeating a host that may be unreachable for the caller. Only known IPFS gateway
 // hosts are rewritten, so a logo hosted anywhere else is returned untouched.
-// A token's logo is fixed in its constructor and cannot be changed afterwards, so a corrected
-// image has to be served from here. Keyed by lowercase address: this endpoint and the portal's
-// token list both read it, while `logoOnChain` still reports what the contract itself holds.
-const LOGO_OVERRIDES = {
-  '0x9a1bd58aa96a4d679d158b5d8e714f73c045c89d': 'QmcggfPZGzw7xMdWUMt86PAfmGE4CPqi82VngXC9rWiq3N',
-  '0x36e3bc9ad06a798eea1b5b7f65f4197c6aed861f': 'QmcggfPZGzw7xMdWUMt86PAfmGE4CPqi82VngXC9rWiq3N',
-};
-
-// The curated CID is wrapped in the same gateway URL shape as an on-chain logo, so resolveLogo()
-// rewrites both identically.
-function overrideLogo(address) {
-  const cid = LOGO_OVERRIDES[address.toLowerCase()];
-  return cid ? `https://gateway.pinata.cloud/ipfs/${cid}` : '';
-}
-
 const GATEWAY_HOSTS = [
   'gateway.pinata.cloud',
   'ipfs.io',
@@ -122,7 +108,7 @@ export default async function handler(req, res) {
     ]);
 
     const [deployer, logo, description, socials] = info;
-    const curated = overrideLogo(address);
+    const curated = curatedLogo(address);
     const displayLogo = resolveLogo(curated || logo);
     const links = Object.fromEntries(
       Object.entries(socials || {}).filter(([key, value]) => SOCIALS.some((s) => s.name === key) && value),

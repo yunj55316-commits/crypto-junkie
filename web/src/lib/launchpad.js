@@ -2,21 +2,10 @@
 // Every function takes a viem public client and the address book, so the same code runs in the
 // browser and in the Node scripts.
 import { zeroAddress } from 'viem';
+import { curatedLogo } from './curatedLogos.js';
 import { abis } from '../abis/index.js';
 import { clPoolManagerAbi, erc20Abi } from './external.js';
 import { poolSpotPrice } from './pool.js';
-
-// A token's logo is immutable on chain, so a corrected image for an existing launch is served from
-// here. Keyed by lowercase address; /api/token/<address> reads the same list, so the portal and the
-// published metadata agree.
-const CURATED_LOGOS = {
-  '0x9a1bd58aa96a4d679d158b5d8e714f73c045c89d': 'https://ipfs.sintral.me/ipfs/QmcggfPZGzw7xMdWUMt86PAfmGE4CPqi82VngXC9rWiq3N',
-  '0x36e3bc9ad06a798eea1b5b7f65f4197c6aed861f': 'https://ipfs.sintral.me/ipfs/QmcggfPZGzw7xMdWUMt86PAfmGE4CPqi82VngXC9rWiq3N',
-};
-
-function curatedLogo(address) {
-  return CURATED_LOGOS[String(address || '').toLowerCase()] || '';
-}
 
 export const PHASE = { NotGraduated: 0, Swept: 1, PoolCreated: 2, Rescued: 3 };
 export const PHASE_LABEL = ['Bonding curve', 'Graduating', 'Graduated', 'Rescued'];

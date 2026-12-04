@@ -118,6 +118,10 @@ event PoolGraduated(address indexed token, uint256 positionId, uint256 tokenAmou
         <li>
           Metadata — <a href={`/api/token/${EXAMPLE.token}`}>/api/token/{EXAMPLE.token}</a> (name, symbol, logo, curve)
         </li>
+        <li>
+          Token list — <a href="/api/tokenlist">/api/tokenlist</a> (a Uniswap Token List of every launch, logos
+          included, rebuilt from the factory's own events)
+        </li>
       </ul>
 
       <h2>Notes</h2>
