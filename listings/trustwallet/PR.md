@@ -43,3 +43,12 @@ CoinMarketCap does not read a token's on-chain logo. A logo appears on CMC only 
 and CMC's team sets it (via their token form, or CMCP), or through a registry CMC sources from. With
 no page at all, there is nothing for a logo to attach to — which is why the venue integration in
 `listings/cmc-dex/` comes first.
+
+## Opened
+
+PR #39031 — https://github.com/trustwallet/assets/pull/39031
+
+Filed from branch `add-crypto-junkie-tokens` on the `yunj55316-commits/assets` fork: four files, two
+folders. No allowlist entry is needed (`blockchains/smartchain/allowlist.json` no longer exists).
+Note their README says brand-new tokens are not accepted and non-minimal circulation is required,
+so a maintainer may close this.
