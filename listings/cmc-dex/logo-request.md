@@ -63,3 +63,29 @@ support, do not use any paid middleman — CMC blacklists projects that try.
 Filing is free and costs nothing but time. Approval is unlikely while the tokens have no volume on a
 CMC-tracked exchange, because B.1.3 is a hard guideline. Volume, not paperwork, is what turns the
 placeholder into a logo — and CMC says outright that no one can be paid to shortcut it.
+
+## Why Genius appears to have a logo (checked 2026-12-04)
+
+Genius — `GENIUS`, BNB Chain `0x1f12b85aac097e43aa1555b2881e98a51090e9a6` — is the reference
+this project was measured against, so both assets were compared directly.
+
+| Surface | Genius (GENIUS) | This launchpad (JUNKIE) |
+| --- | --- | --- |
+| CMC DEXScan token page | `default-icon-day-v3.svg` | `default-icon-day-v3.svg` |
+| CMC coin page | `/currencies/genius-coin`, UCID 10948 | none |
+| CMC-hosted logo file | `s2.coinmarketcap.com/static/img/coins/64x64/10948.png` — 200, 4,029 bytes | none |
+| Entry in `trustwallet/assets` | none (GitHub code search: 0 results) | open PR #39031 |
+
+What this establishes:
+
+1. The DEXScan page (`dex.coinmarketcap.com/token/bsc/<address>/`) renders the same placeholder
+   for both assets, so its icon is not fed by anything a project can publish.
+2. Genius's logo is on its *reviewed coin page*, and the file is hosted on CMC's own CDN. It was
+   uploaded to CMC during review; it is not read from IPFS, from on-chain metadata, or from a
+   token list.
+3. Genius is not in `trustwallet/assets` at all, so whatever logo the Trust Wallet app shows for it
+   comes from one of the supplementary sources that repository's README refers to — not from a
+   repository entry.
+
+Conclusion: there is no free publication route to the DEXScan icon. The coin-page logo follows
+from a verified listing, and that request is the form in this directory.
