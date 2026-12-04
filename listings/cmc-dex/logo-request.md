@@ -41,7 +41,7 @@ support, do not use any paid middleman — CMC blacklists projects that try.
 - Website: `https://crypto-junkie.vercel.app`
 - Explorer: `https://bscscan.com/token/0x9A1bd58aA96A4d679D158B5d8e714F73C045c89d`
 - Logo: the 256x256 file at `listings/logo-256.png` (also pinned at
-  `https://ipfs.sintral.me/ipfs/bafkreihuwk2rtpcf4ibtdz5d3enbusxmpwno7dctmrw6y225jgz34sgeqe`)
+  `https://ipfs.sintral.me/ipfs/QmcggfPZGzw7xMdWUMt86PAfmGE4CPqi82VngXC9rWiq3N`)
 - Decimal: 18 · Total supply: 1,000,000,000
 - Description: `Crypto Junkie is the launch token of the Crypto Junkie launchpad on BNB Smart Chain.
   It trades on its own bonding curve, which holds the quote reserve and graduates the token at a
