@@ -1,0 +1,22 @@
+{
+  "name": "Crypto Junkie",
+  "type": "BEP20",
+  "symbol": "JUNKIE",
+  "decimals": 18,
+  "website": "https://crypto-junkie.vercel.app",
+  "description": "Crypto Junkie trades on its own bonding curve on BNB Smart Chain and graduates into a PancakeSwap Infinity pool once the curve holds 15 BNB of real quote asset.",
+  "explorer": "https://bscscan.com/token/0x9A1bd58aA96A4d679D158B5d8e714F73C045c89d",
+  "status": "active",
+  "id": "0x9A1bd58aA96A4d679D158B5d8e714F73C045c89d",
+  "links": [
+    {
+      "name": "website",
+      "url": "https://crypto-junkie.vercel.app"
+    },
+    {
+      "name": "explorer",
+      "url": "https://bscscan.com/token/0x9A1bd58aA96A4d679D158B5d8e714F73C045c89d"
+    }
+  ],
+  "tags": []
+}

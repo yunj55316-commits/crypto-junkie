@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/rpc", "destination": "https://bsc-rpc.publicnode.com" },
+    { "source": "/rpc/", "destination": "https://bsc-rpc.publicnode.com" },
+    { "source": "/((?!assets/|favicon|api/).*)", "destination": "/index.html" }
+  ],
+  "functions": {
+    "api/**/*.js": { "maxDuration": 30 }
+  }
+}

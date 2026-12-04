@@ -1,0 +1,22 @@
+{
+  "name": "Junkie Coin",
+  "type": "BEP20",
+  "symbol": "JUNKIE2",
+  "decimals": 18,
+  "website": "https://crypto-junkie.vercel.app",
+  "description": "Junkie Coin is a launch on the crypto_junkie launchpad: it trades on its own bonding curve on BNB Smart Chain until graduation.",
+  "explorer": "https://bscscan.com/token/0x36e3BC9aD06a798eEA1B5B7f65f4197C6aed861f",
+  "status": "active",
+  "id": "0x36e3BC9aD06a798eEA1B5B7f65f4197C6aed861f",
+  "links": [
+    {
+      "name": "website",
+      "url": "https://crypto-junkie.vercel.app"
+    },
+    {
+      "name": "explorer",
+      "url": "https://bscscan.com/token/0x36e3BC9aD06a798eEA1B5B7f65f4197C6aed861f"
+    }
+  ],
+  "tags": []
+}

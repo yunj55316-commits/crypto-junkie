@@ -1,0 +1,33 @@
+{
+  "name": "crypto-junkie",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Crypto Junkie launchpad: tokens trade on the launchpad's own bonding curve and graduate into PancakeSwap Infinity pools.",
+  "workspaces": [
+    "web"
+  ],
+  "scripts": {
+    "abis": "node scripts/export-abis.mjs",
+    "build:contracts": "bash scripts/forge.sh build --sizes",
+    "test:contracts": "bash scripts/forge.sh test -vv",
+    "compile:contracts": "node scripts/compile-node.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:node": "node scripts/deploy-node.mjs",
+    "verify:contracts": "node scripts/verify.mjs",
+    "verify:node": "node scripts/verify-node.mjs",
+    "verify:launch": "node scripts/verify-launch.mjs",
+    "demo": "node scripts/demo.mjs",
+    "state": "node scripts/state.mjs",
+    "dev": "npm --workspace web run dev",
+    "build": "npm --workspace web run build",
+    "preview": "npm --workspace web run preview",
+    "seed:v3": "node scripts/seed-v3-pool.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
