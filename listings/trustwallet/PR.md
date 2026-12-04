@@ -52,3 +52,17 @@ Filed from branch `add-crypto-junkie-tokens` on the `yunj55316-commits/assets` f
 folders. No allowlist entry is needed (`blockchains/smartchain/allowlist.json` no longer exists).
 Note their README says brand-new tokens are not accepted and non-minimal circulation is required,
 so a maintainer may close this.
+
+## Outcome
+
+PR #39031 is open and mergeable; `merge-fee-bot` confirmed "Files OK: 4". It will not merge for free:
+the bot posted label `Payment Status: Requested` and asks for **500 TWT or 2.5 BNB** to
+`0xb193020dA5757c0982e857d70A363Db8994EcA9b` before a review is placed. That is Trust Wallet's own
+merge fee, not a reseller — so the 2.5 BNB quote was genuine and this route is not free.
+
+The bot also flags two content requirements we do not meet without inventing channels:
+
+- at least 2 `links` entries (x, telegram, github, reddit...)
+- at least 1 item in `tags`
+
+Do not fabricate social URLs to satisfy those; add them only once the accounts exist.
